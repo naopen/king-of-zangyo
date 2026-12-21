@@ -1,6 +1,6 @@
 const { test } = require("node:test");
 const assert = require("node:assert/strict");
-const { pickNotice, shouldShowUpdateDot, withDismissed, shouldOpenGuideOnInstalled, newestLastUpdated, CHANGE_NOTICE_ID, STALE_DAYS } = require("../notices.js");
+const { pickNotice, shouldShowUpdateDot, withDismissed, shouldOpenGuideOnInstalled, newestLastUpdated, CHANGE_NOTICE_ID, STALE_DAYS, DOT_DAYS } = require("../notices.js");
 const base = { enabled: true, processing: false, savedYears: [], dismissed: [] };
 
 test("一度も取得していなければ使い方", () => assert.equal(pickNotice(base), "usage"));
@@ -55,10 +55,17 @@ test("取得中なら更新を促さない", () =>
   assert.equal(pickNotice({ ...seen, processing: true, latestLastUpdated: fmt(now - 90 * DAY) }), null));
 
 // 更新ボタンの赤い点は吹き出しと切り離し、最終更新の古さだけで決める（設計書 3b）
-test("最終更新が30日前ちょうどなら赤い点を出す", () =>
-  assert.equal(shouldShowUpdateDot({ ...seen, latestLastUpdated: fmt(now - 30 * DAY) }), true));
-test("最終更新が29日前なら赤い点を出さない", () =>
-  assert.equal(shouldShowUpdateDot({ ...seen, latestLastUpdated: fmt(now - 29 * DAY) }), false));
+// 点は7日、吹き出しは30日（2026-12-21に点だけ縮めた）
+test("DOT_DAYS は7", () => assert.equal(DOT_DAYS, 7));
+test("最終更新が7日前ちょうどなら赤い点を出す", () =>
+  assert.equal(shouldShowUpdateDot({ ...seen, latestLastUpdated: fmt(now - 7 * DAY) }), true));
+test("最終更新が6日前なら赤い点を出さない", () =>
+  assert.equal(shouldShowUpdateDot({ ...seen, latestLastUpdated: fmt(now - 6 * DAY) }), false));
+test("最終更新が10日前なら、赤い点は出すが吹き出しは出さない", () => {
+  const input = { ...seen, latestLastUpdated: fmt(now - 10 * DAY) };
+  assert.equal(shouldShowUpdateDot(input), true);
+  assert.equal(pickNotice(input), null);
+});
 test("吹き出しを閉じたあとも赤い点は出す", () =>
   assert.equal(shouldShowUpdateDot({ ...seen, latestLastUpdated: fmt(now - 60 * DAY), staleDismissedAt: now - 1 * DAY }), true));
 test("変更点が未読でも赤い点は出す", () =>

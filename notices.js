@@ -11,7 +11,12 @@ const KingOfZangyoNotices = (() => {
 
   // 更新を促す吹き出しを出すまでの日数。1か月は30日として数える
   const STALE_DAYS = 30;
-  const STALE_MS = STALE_DAYS * 24 * 60 * 60 * 1000;
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const STALE_MS = STALE_DAYS * DAY_MS;
+
+  // 更新ボタンに赤い点を出すまでの日数。吹き出しより早く出す（2026-12-21に30日から縮めた）
+  const DOT_DAYS = 7;
+  const DOT_MS = DOT_DAYS * DAY_MS;
 
   /** インストール直後（初回）のときだけ使い方ページを開く。更新では開かない */
   function shouldOpenGuideOnInstalled(reason) {
@@ -39,25 +44,25 @@ const KingOfZangyoNotices = (() => {
   }
 
   /**
-   * 更新ボタンに赤い点を出すか。吹き出しとは切り離し、最終更新から30日以上たっているあいだは出し続ける
+   * 更新ボタンに赤い点を出すか。吹き出しとは切り離し、最終更新から7日以上たっているあいだは出し続ける
    * 一度も取得していない人の点は、使い方の吹き出しと一緒に描くので、ここでは false
    */
   function shouldShowUpdateDot({ enabled, processing, savedYears, latestLastUpdated = null, now = null }) {
     if (!enabled || processing || savedYears.length === 0) return false;
-    return isOutdated(latestLastUpdated, now);
+    return isOlderThan(latestLastUpdated, now, DOT_MS);
   }
 
   /** 最終更新から30日以上たち、閉じてからも30日以上たっているか */
   function isStale(latestLastUpdated, staleDismissedAt, now) {
-    if (!isOutdated(latestLastUpdated, now)) return false;
+    if (!isOlderThan(latestLastUpdated, now, STALE_MS)) return false;
     return typeof staleDismissedAt !== "number" || now - staleDismissedAt >= STALE_MS;
   }
 
-  /** 最終更新から30日以上たっているか。最終更新が読めなければ false */
-  function isOutdated(latestLastUpdated, now) {
+  /** 最終更新から thresholdMs 以上たっているか。最終更新が読めなければ false */
+  function isOlderThan(latestLastUpdated, now, thresholdMs) {
     const updatedAt = parseLastUpdated(latestLastUpdated);
     if (updatedAt === null || typeof now !== "number") return false;
-    return now - updatedAt >= STALE_MS;
+    return now - updatedAt >= thresholdMs;
   }
 
   /** "YYYY/MM/DD HH:mm"（手元の時刻）をミリ秒にする。読めなければ null */
@@ -92,6 +97,7 @@ const KingOfZangyoNotices = (() => {
   return {
     CHANGE_NOTICE_ID,
     STALE_DAYS,
+    DOT_DAYS,
     shouldOpenGuideOnInstalled,
     pickNotice,
     shouldShowUpdateDot,

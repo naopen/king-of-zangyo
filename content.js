@@ -1529,7 +1529,7 @@ function renderStaleNotice(updateButton) {
     "最終更新から1か月以上経過しています。「更新」を押すと最新の残業時間を集計できます。",
     () => {
       // 保存を待たずに先に消す（押してから消えるまでに間が空かないように）
-      // 赤い点は残す。最終更新から30日以上たっているあいだは出し続ける（設計書 3b）
+      // 赤い点は残す。最終更新から7日以上たっているあいだは出し続ける（設計書 3b）
       removeNoticeBubbles();
       chrome.storage.sync.set({ [STALE_DISMISSED_AT_KEY]: Date.now() }, () => {
         if (chrome.runtime.lastError) {
