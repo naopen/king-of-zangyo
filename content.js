@@ -2636,8 +2636,9 @@ function injectDialogStyles() {
     /* 使い方の吹き出し（更新ボタンの直下）と赤い点 */
     .kot-zangyo-notice-dot {
       position: absolute;
-      top: -4px;
-      right: -4px;
+      /* 外形14px（10px＋白い縁2px×2）の中心を、ボタンの右上の角に合わせる */
+      top: -7px;
+      right: -7px;
       width: 10px;
       height: 10px;
       border-radius: 50%;
