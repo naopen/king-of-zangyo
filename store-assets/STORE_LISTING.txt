@@ -69,7 +69,7 @@ v2.4.0: 管理職の勤務がある場合の残業時間を計算できるよう
 
 1. 拡張機能をインストール
 2. KING OF TIMEのタイムカード画面を開く
-3. 「現時点の目安残業」列、「年間残業時間」列が自動的に表示されます
+3. 「現時点の目安残業」列、「累計年間残業」列が自動的に表示されます
 4. 拡張機能アイコンから所定労働時間や年度開始月、表示の有無などの設定を変更できます
 
 【対象ページ】
@@ -144,7 +144,7 @@ How to Use
 
 1. Install the extension
 2. Open KING OF TIME timecard page
-3. "Current Estimated Overtime" and "Annual Overtime" columns appear automatically
+3. "Current Estimated Overtime" and "Cumulative Annual Overtime" columns appear automatically
 4. Adjust standard work hours, fiscal year start month, and display settings via the extension icon
 
 Target Pages

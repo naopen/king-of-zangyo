@@ -1150,7 +1150,7 @@ async function injectAnnualDataSection() {
     const headerRow = document.createElement("tr");
 
     const headers = [
-      { textLines: ["目安年間残業", "(法定休日を除く)"], width: "130px" },
+      { textLines: ["累計年間残業", "(法定休日を除く)"], width: "130px" },
       { textLines: ["最終更新"], width: "150px" },
     ];
 

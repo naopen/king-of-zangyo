@@ -12,7 +12,7 @@
 <header>
   <div>
     <h1>KING OF ZANGYO の使い方</h1>
-    <p>KING OF TIMEのタイムカード画面に、月と年度の目安残業を追加して表示する拡張機能です。</p>
+    <p>KING OF TIMEのタイムカード画面に、月の目安残業と年度の累計残業を表示する拡張機能です。</p>
   </div>
   <img src="../kagkag/new-pose10.png" alt="">
 </header>
@@ -31,7 +31,7 @@
 <section id="about">
   <h2><span class="no">1</span>何をする拡張機能か</h2>
   <p>タイムカード画面の「月別データ」に「現時点の目安残業（法定休日を除く）」の列を、その右に「年別データ」を追加し、どちらも残業時間の大小で背景色が変化します。</p>
-  <p>月の目安残業は画面を開くたびに自動で計算され、当日分は所定労働時間を超えてから反映されます。年間の目安残業を集計するのは、自分で「更新」を押したときです（3を参照）。</p>
+  <p>月の目安残業は画面を開くたびに自動で計算され、当日分は所定労働時間を超えてから反映されます。年間の累計残業を集計するのは、自分で「更新」を押したときです（3を参照）。</p>
 </section>
 
 <section id="monthly">
@@ -55,9 +55,9 @@
 
 <section id="annual-fetch">
   <h2><span class="no">3</span>年間残業時間の取り方</h2>
-  <p>年間の目安残業は、一度も取得していないと「未取得」と出ます。年度ごとに、次の手順で取得します。</p>
+  <p>年間の累計残業は、「更新」を押した時点で、先月までのKING OF TIMEの集計値に今月の目安残業を足したものです。終わった年度は、すべての月がKING OF TIMEの集計値になります。一度も取得していないと「未取得」と出ます。年度ごとに、次の手順で取得します。</p>
   <figure>
-    <img class="shot" src="img/shot-annual-unfetched.png" alt="年別データ。目安年間残業と最終更新が未取得になっている" style="width:320px">
+    <img class="shot" src="img/shot-annual-unfetched.png" alt="年別データ。累計年間残業と最終更新が未取得になっている" style="width:320px">
     <figcaption>まだ取得していない状態</figcaption>
   </figure>
   <ol class="steps">
@@ -72,7 +72,7 @@
     <p>集計の途中は、画面が自動で切り替わります。バグではないので、完了ダイアログが出るまで、そのままお待ちください。目安は12か月分で約23秒です。</p>
   </div>
   <figure>
-    <img class="shot" src="img/shot-annual.png" alt="年別データ。目安年間残業 250:12 が黄色の背景で出ている。最終更新 2026/10/29 18:30" style="width:500px">
+    <img class="shot" src="img/shot-annual.png" alt="年別データ。累計年間残業 250:12 が黄色の背景で出ている。最終更新 2026/10/29 18:30" style="width:500px">
     <figcaption>取得したあと。最終更新に、取得した日時が出ます。数字は自動では変わらないので、ときどき「更新」を押してください。最終更新から1週間以上たつと、「更新」に赤い点が付きます。</figcaption>
   </figure>
 </section>
