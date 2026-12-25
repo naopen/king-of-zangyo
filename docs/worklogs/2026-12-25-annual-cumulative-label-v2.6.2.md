@@ -2,7 +2,7 @@
 
 ## 再開プロンプト（コピペ用）
 
-> king-of-zangyo の v2.6.2（年間の列名を「目安年間残業」から「累計年間残業」に変える）は、手元でコミットまで済んでいる。`git push` とストアへの提出はまだ。
+> king-of-zangyo の v2.6.2（年間の列名を「目安年間残業」から「累計年間残業」に変える）は、2026-12-25にNaokiがストアへ提出した。提出した版はタグ `v2.6.2`（`1cb67db`）。公開されたかはまだ確かめていない。
 > 続きは `docs/worklogs/2026-12-25-annual-cumulative-label-v2.6.2.md` の「残っていること」から読んでほしい。設計は
 > `docs/superpowers/specs/2026-12-25-annual-cumulative-label-design.md` にある。
 
@@ -30,7 +30,6 @@ izumotoさんがSlackの #times_kannan で、「目安年間残業」は目安�
 
 ## 残っていること
 
-- `git push`（NaokiのOKをもらってから）
-- `make zip` で作ったzipを、Naokiがデベロッパーダッシュボードから提出する。ストアのスクリーンショットを `store-assets/screenshot.png` に、掲載文を `store-assets/STORE_LISTING.txt` に差し替える（掲載文で変わったのは、使い方の3番の列名だけ）
-- 提出したコミットにタグ `v2.6.2` を打つ
+- 2026-12-25の17:56に `1cb67db` で作ったzipを、17:59までにNaokiがデベロッパーダッシュボードから提出した。同じコミットに注釈付きタグ `v2.6.2` を打った。審査を通って公開されたら、公開の時刻をここに書く
+- ストアのスクリーンショット（`store-assets/screenshot.png`）と、使い方の3番の列名（`store-assets/STORE_LISTING.txt`）が差し替わっているかを、公開のあとにストアのページで見る
 - 今月分に足す時間休（`getHourlyLeaveTotalFromSummary()`）は、KING OF TIMEの「有休」の集計欄を日付で絞らずに読む。この欄が先の日の予定まで数えるなら、その分が早く入る。レビューでコードを読んで出た推測で、実物では確かめていない。今回の変更の前からの動き
